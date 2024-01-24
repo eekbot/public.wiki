@@ -3,5 +3,10 @@
 https://live.paloaltonetworks.com/t5/general-topics/disable-weak-cipher-suites-for-ssl-tls-and-ssh/td-p/388126
 
 ```python
-set template gnb-28256-jax-ns config  vsys vsys1 ssl-tls-service-profile gnb-ssl-prof-gp-jax protocol-settings auth-algo-sha1 no
+# DONE ON PANORAMA
+set template blah-template config  vsys vsys1 ssl-tls-service-profile blah-ssl-prof protocol-settings auth-algo-sha1 no
+
+# DIRECTLY ON FIREWALL
+set shared ssl-tls-service-profile GlobalProtect protocol-settings auth-algo-sha1 no
+set shared ssl-tls-service-profile GlobalProtect protocol-settings keyxchg-algo-rsa no
 ```
