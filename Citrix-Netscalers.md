@@ -1,6 +1,6 @@
 ## Modifying Ciphers
 
-```javascript
+```python
 cp /etc/sshd_config /nsconfig/sshd_config_orig  -  makes backup file
  
 vi /etc/sshd_config  -  enter vi mode
