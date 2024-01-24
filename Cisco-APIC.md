@@ -1,3 +1,3 @@
 ## How Log In With Local Admin Credentials
 
-apic#fallback\admin
+Use this as your username, and then use your admin password:  apic#fallback\admin
