@@ -1,5 +1,6 @@
 ## Modifying Ciphers
-`cp /etc/sshd_config /nsconfig/sshd_config_orig  -  makes backup file
+
+```cp /etc/sshd_config /nsconfig/sshd_config_orig  -  makes backup file
  
 vi /etc/sshd_config  -  enter vi mode
 got end & press A  -  insert 1 character
@@ -15,4 +16,4 @@ kill -HUP `cat /var/run/sshd.pid`   - kills & restarts ervice
 cp /etc/sshd_config /nsconfig/sshd_config  -  copry run start
 ls -al /flash/nsconfig/
  
-cat /flash/nsconfig/sshd_config`
+cat /flash/nsconfig/sshd_config```
