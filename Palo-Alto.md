@@ -10,3 +10,52 @@ set template blah-template config  vsys vsys1 ssl-tls-service-profile blah-ssl-p
 set shared ssl-tls-service-profile GlobalProtect protocol-settings auth-algo-sha1 no
 set shared ssl-tls-service-profile GlobalProtect protocol-settings keyxchg-algo-rsa no
 ```
+
+## View BGP Peer
+```python
+admin@BLAH-NS-INT-A(active)> show routing protocol bgp peer peer-name BLAH-DMZ virtual-router DMZ
+
+  ==========
+  Peer:                          BLAH-DMZ (id 5)
+  virtual router:                DMZ
+  Peer router id:                10.11.12.34
+  Remote AS:                     65535
+  Peer group:                    BLAH-DMZ-GROUP (id 6)
+  Peer status:                   Established, for 87 seconds
+  Password set:                  no
+  Passive:                       no
+  Multi-hop TTL:                 1
+  Remote Address:                10.9.8.34:35529
+  Local Address:                 10.9.8.33:179
+  (R) reflector client:          not-client
+  same confederation:            no
+  send aggr confed as-path:      yes
+  peering type:                  Unspecified
+  Connect-Retry interval:        15
+  Open Delay:                    0
+  Idle Hold:                     15
+  Prefix limit:                  5000
+  Holdtime:                      90 (config 90)
+  Keep-Alive interval:           30 (config 30)
+  Update messages:               in        0, out        0
+  Total messages:                in        5, out        5
+  Last update age:               6
+  Last error:                    
+  Flap counts:                   2, established 1 times
+  (R) ORF entries:               0
+  Nexthop set to self:           no
+  use 3rd party as next-hop:     yes
+  override nexthop to peer:      no
+  ----------
+  remove private AS number:      no
+  ----------
+  Capability:                    Multiprotocol Extensions(1)  value: IPv4 Unicast
+  Capability:                    Route Refresh(yes)
+  Capability:                    Graceful Restart(64)  value: 807800010180
+  Capability:                    Route Refresh (Cisco)(yes)
+  ----------
+  Prefix counter for:            bgpAfiIpv4 / unicast
+  Incoming Prefix:               Accepted 0, Rejected 0, Policy Rej 0, Total 0
+  Outgoing Prefix:               0
+  Advertised Prefix:             0
+```
