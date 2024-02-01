@@ -1,7 +1,9 @@
 ## Downloading the Global Protect Client
 
 Log in into [support.paloaltonetworks.com](https://support.paloaltonetworks.com/)
+
 On the left-hand side, the 2nd from the bottom option is Updates.  Click that and pick software updates.
+
 On the please select drop down at the top, start typing in GL and you'll see all the GlobalProtect options.
 
 ## Resetting A BGP Peer
