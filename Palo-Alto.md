@@ -1,18 +1,22 @@
-## Disable Weak Ciphers on Palo Alto
+## Resetting A BGP Peer
 
-https://live.paloaltonetworks.com/t5/general-topics/disable-weak-cipher-suites-for-ssl-tls-and-ssh/td-p/388126
+```
+# THIS IS SIMILAR TO A SOFT RESET ON CISCO:
+admin@BLAH-INT-A(active)> test routing bgp virtual-router DMZ refresh peer BLAH-DMZ-PEER
 
-```python
-# DONE ON PANORAMA
-set template blah-template config  vsys vsys1 ssl-tls-service-profile blah-ssl-prof protocol-settings auth-algo-sha1 no
+Send BGP refresh request to peer BLAH-DMZ-PEER for virtual-router DMZ.
+```
+```
+# THIS IS A HARD RESET THAT WILL TAKE DOWN THE PEERING:
+admin@BLAH-INT-A(active)> test routing bgp virtual-router DMZ restart peer BLAH-DMZ-PEER
 
-# DIRECTLY ON FIREWALL
-set shared ssl-tls-service-profile GlobalProtect protocol-settings auth-algo-sha1 no
-set shared ssl-tls-service-profile GlobalProtect protocol-settings keyxchg-algo-rsa no
+waiting for shutdown BGP peer BLAH-DMZ-PEER...
+waiting for bring up BGP peer BLAH-DMZ-PEER...
+Restart BGP session with peer BLAH-DMZ-PEER for virtual-router DMZ performed.
 ```
 
 ## View BGP Peer
-```python
+```
 admin@BLAH-NS-INT-A(active)> show routing protocol bgp peer peer-name BLAH-DMZ virtual-router DMZ
 
   ==========
@@ -58,4 +62,18 @@ admin@BLAH-NS-INT-A(active)> show routing protocol bgp peer peer-name BLAH-DMZ v
   Incoming Prefix:               Accepted 0, Rejected 0, Policy Rej 0, Total 0
   Outgoing Prefix:               0
   Advertised Prefix:             0
+```
+
+
+## Disable Weak Ciphers on Palo Alto
+
+https://live.paloaltonetworks.com/t5/general-topics/disable-weak-cipher-suites-for-ssl-tls-and-ssh/td-p/388126
+
+```
+# DONE ON PANORAMA
+set template blah-template config  vsys vsys1 ssl-tls-service-profile blah-ssl-prof protocol-settings auth-algo-sha1 no
+
+# DIRECTLY ON FIREWALL
+set shared ssl-tls-service-profile GlobalProtect protocol-settings auth-algo-sha1 no
+set shared ssl-tls-service-profile GlobalProtect protocol-settings keyxchg-algo-rsa no
 ```
