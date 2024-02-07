@@ -1,23 +1,39 @@
 ## Software Upgrade Overview
 
 ```
-Log in directly to both firewalls as admin.
-Make sure Dynamic Updates are recent on both firewalls.
-Turn Off Preemption per firewall.
-Download the base code and sync that to HA peer.
-Download the target code and sync that to HA peer.
-Make sure firewalls look all green on the HA widget.
-Take pre-upgrade backups, and export it somewhere safe.
-Suspend A-side, confirm failover.
-Validate B-side is working.
-Install A-side target code (skip the base code) while it's suspended.
-Reboot A-side after code installs.
-A-side should come back out of suspended state.  Make sure peering is back up.  Don't worry about out-of-sync running config.
-Suspend B-side to make A-side active.
-Install B-side target code (skip the base code) while it's suspended.
-Reboot B-side after code installs.
-Verify Panorama sees the firewall on the new code, and maybe test a push.  Do other validations.
-Re-enable Preemption if it was on earlier.
+1) Log in directly to both firewalls as admin.
+
+2) Make sure Dynamic Updates are recent on both firewalls.
+
+3) Turn Off Preemption per firewall.
+
+4) Download the base code and sync that to HA peer.
+
+5) Download the target code and sync that to HA peer.
+
+6) Make sure firewalls look all green on the HA widget.
+
+7) Take pre-upgrade backups, and export it somewhere safe.
+
+9) Suspend A-side, confirm failover.
+
+10) Validate B-side is working.
+
+11) Install A-side target code (skip the base code) while it's suspended.
+
+12) Reboot A-side after code installs.
+
+13) A-side should come back out of suspended state.  Make sure peering is back up.  Don't worry about out-of-sync running config.
+
+14) Suspend B-side to make A-side active.
+
+15) Install B-side target code (skip the base code) while it's suspended.
+
+16) Reboot B-side after code installs.
+
+17) Verify Panorama sees the firewall on the new code, and maybe test a push.  Do other validations.
+
+18) Re-enable Preemption if it was on earlier.
 ```
 
 ## Downloading the Global Protect Client
