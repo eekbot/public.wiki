@@ -1,6 +1,8 @@
 ## Software Upgrade Overview
 
 ```
+https://docs.paloaltonetworks.com/pan-os/11-0/pan-os-upgrade/upgrade-pan-os/upgrade-the-firewall-pan-os/upgrade-an-ha-firewall-pair#id062f1ad5-adb3-4d25-b4a4-529bde5dc96a
+
 1) Log in directly to both firewalls as admin.
 
 2) Make sure Dynamic Updates are recent on both firewalls.
