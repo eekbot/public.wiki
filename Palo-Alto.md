@@ -1,3 +1,25 @@
+## Software Upgrade Overview
+
+```
+Log in directly to both firewalls as admin.
+Make sure Dynamic Updates are recent on both firewalls.
+Turn Off Preemption per firewall.
+Download the base code and sync that to HA peer.
+Download the target code and sync that to HA peer.
+Make sure firewalls look all green on the HA widget.
+Take pre-upgrade backups, and export it somewhere safe.
+Suspend A-side, confirm failover.
+Validate B-side is working.
+Install A-side target code (skip the base code) while it's suspended.
+Reboot A-side after code installs.
+A-side should come back out of suspended state.  Make sure peering is back up.  Don't worry about out-of-sync running config.
+Suspend B-side to make A-side active.
+Install B-side target code (skip the base code) while it's suspended.
+Reboot B-side after code installs.
+Verify Panorama sees the firewall on the new code, and maybe test a push.  Do other validations.
+Re-enable Preemption if it was on earlier.
+```
+
 ## Downloading the Global Protect Client
 
 Log in into [support.paloaltonetworks.com](https://support.paloaltonetworks.com/)
