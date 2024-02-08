@@ -9,7 +9,7 @@ Source: https://docs.paloaltonetworks.com/pan-os/11-0/pan-os-upgrade/upgrade-pan
 
 3) Turn Off Preemption per firewall.
 
-4) Download the base code and sync that to HA peer.
+4) Download the base code and sync that to HA peer.  If the downloads regulary fail instantly, try clicking Check Now before trying to download again.
 
 5) Download the target code and sync that to HA peer.
 
