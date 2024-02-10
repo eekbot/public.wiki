@@ -8,3 +8,13 @@
 [root@BLAHBLAH:/S1-green-P:Active:Standalone] config # Connection to 1.2.3.4 closed.
 [username@opengearname ~]$
 ```
+
+```
+Shell Commands:
+~b - Generate BREAK
+~h - View history
+~p - Power menu
+~c - Port Configuration menu
+~m - Connect to port menu
+~. - Exit pmshell 
+```
