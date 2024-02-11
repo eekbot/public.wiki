@@ -232,6 +232,6 @@ az login
 ```
 ```
 # Back at the CLI, now we need to set the account:
-eekmini@Ernests-Mini Terraform % az account set -s BLAHBLAH-SUBSCRIPTION-BLAHBLAH
-eekmini@Ernests-Mini Terraform %
+BLAH@BLAH-BLAH Terraform % az account set -s BLAHBLAH-SUBSCRIPTION-BLAHBLAH
+BLAH@BLAH-BLAH Terraform %
 ```
