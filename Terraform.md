@@ -143,10 +143,10 @@ From least preferred to most preferred:
 
 Although not required, it's best practice to specify the type because anyone reading the variables.tf file won't know what's expected without it.
 
-# String - Example: "hello123"
-# List - Example: ["blah", "durrr", "uhhh"]
-# Map - Example: {name: "Evo", age: 5}
-# Number - Example: 15
+1. String - Example: "hello123"
+2. List - Example: ["blah", "durrr", "uhhh"]
+3. Map - Example: {name: "Evo", age: 5}
+4. Number - Example: 15
 
 ## Count and Count Index
 
