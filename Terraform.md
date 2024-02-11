@@ -1,26 +1,31 @@
-=Initializing Inside Terraform Docker Container=
+## Initializing Inside Terraform Docker Container
 
 This should build a container, mount the current directory inside the container, change to that directory in the container, and then run the init command.
 
- docker container run -it --rm --name terraform -v $PWD:$PWD -w $PWD hashicorp/terraform:1.4 init
+```
+docker container run -it --rm --name terraform -v $PWD:$PWD -w $PWD hashicorp/terraform:1.4 init
+```
 
 If there's a lock file (.hcl.lock), then you'll be blocked from doing another init, or it'll use what's in the existing lock file.  To overwrite what's in the lock file, you can use -upgrade, or you can just delete the lock file and make it create another one.
 
 For apply or destroy commands, throw in "-auto-approve" so I don't have to enter 'yes' after the command.
 
-==Provider Versioning==
+## Provider Versioning
 
 You should include a block of code that looks something like this for every provider that you use. Technically, you don't need this for official providers, but it's a good practice to have it.  You DO need it for 3rd party providers though:
 
- <nowiki>terraform {
+```
+terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
       version = "~>4.62.0"
     }
   }
-}</nowiki>
+}
+```
 
+```
  # Versioning Syntax Guide:
   = 1.0 means equal to version 1.0
   < 1.0 means the newest code less than 1.0
@@ -28,6 +33,7 @@ You should include a block of code that looks something like this for every prov
   > 1.0 means the newest code greater than 1.0
  >= 1.0 means the newest code greater than or equal to 1.0
  ~> 1.0 means the newest code where the numbers in front of the final dot must remain the same. (e.g. 1.0, 1.1, 1.2.2, etc, but not 2.0)
+```
 
 =Building AWS EC2 Instance=
 
