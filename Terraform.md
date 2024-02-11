@@ -52,7 +52,7 @@ terraform {
 * Option 2: Delete the config for the resource and apply
 
 ```
-terraform destory -target aws_instance.blahec2
+terraform destroy -target aws_instance.blahec2
 ```
 
 ## Output Values
