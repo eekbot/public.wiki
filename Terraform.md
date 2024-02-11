@@ -205,12 +205,19 @@ https://brew.sh/
 # This is the command they tell you to run on homebrew (as of 2024.02.11)
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-# After homebrew is installed, you're supposed to run a couple of commands that are listed in the install output.
+# After homebrew is installed, you're supposed to run a couple of commands that are listed in the install output. 
+# I ran into a permissions error and had to allow Terminal full disk access first.
+# Use spotlight to look at the Privacy & Security settings > Full Disk Access > Click + > 
+# Navigate to the /Applications/Utilities/ folder and choose “Terminal” to grant Terminal with Full Disk Access privileges
+
 # Once that's done, then you run the install command for Azure CLI:
 brew update && brew install azure-cli
 ```
 
 ```
+# Now to authenticate to Azure, use the **azure cli** command that that will open up a browser window to log into Azure.
+# They made me authenticate with MFA after I entered my username and once that was done, I got this message:
+
 You have logged into Microsoft Azure!
 
 You can close this window, or we will redirect you to the [Azure CLI documentation](https://docs.microsoft.com/cli/azure/) in 1 minute.
