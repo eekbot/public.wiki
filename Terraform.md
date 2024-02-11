@@ -230,3 +230,8 @@ az config set core.allow_broker=true
 az account clear
 az login
 ```
+```
+# Back at the CLI, now we need to set the account:
+eekmini@Ernests-Mini Terraform % az account set -s BLAHBLAH-SUBSCRIPTION-BLAHBLAH
+eekmini@Ernests-Mini Terraform %
+```
