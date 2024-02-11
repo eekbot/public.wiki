@@ -209,3 +209,17 @@ https://brew.sh/
 # Once that's done, then you run the install command for Azure CLI:
 brew update && brew install azure-cli
 ```
+
+```
+You have logged into Microsoft Azure!
+
+You can close this window, or we will redirect you to the [Azure CLI documentation](https://docs.microsoft.com/cli/azure/) in 1 minute.
+Announcements
+
+[Windows only] Azure CLI is collecting feedback on using the [Web Account Manager](https://learn.microsoft.com/windows/uwp/security/web-account-manager) (WAM) broker for the login experience.
+
+You may opt-in to use WAM by running the following commands:
+az config set core.allow_broker=true
+az account clear
+az login
+```
