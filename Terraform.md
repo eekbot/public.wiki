@@ -193,3 +193,15 @@ resource "aws_instance" "dev" {
    count = var.istest == true ? 1 : 0
 }
 ```
+
+## Authenticating Azure
+
+The recommended method to authenticate Azure involves Azure CLI.  In order to install Azure CLI on a Mac, you also need to install Homebrew.
+
+```
+# Here's the link to homebrew:
+https://brew.sh/
+
+# This is the command they tell you to run on homebrew (as of 2024.02.11)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
