@@ -135,9 +135,9 @@ docker container run -it --rm -e BLAHNAME=BLAHVALUE -v $PWD:$PWD -w $PWD hashico
 
 From least preferred to most preferred:
 
-# Environment variables
-# terraform.tfvars file, if present
-# any -var CLI flags and variables.tf values, in the order they are provided
+1. Environment variables
+2. terraform.tfvars file, if present
+3. any -var CLI flags and variables.tf values, in the order they are provided
 
 ## Types
 
