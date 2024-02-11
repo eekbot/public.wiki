@@ -204,4 +204,8 @@ https://brew.sh/
 
 # This is the command they tell you to run on homebrew (as of 2024.02.11)
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# After homebrew is installed, you're supposed to run a couple of commands that are listed in the install output.
+# Once that's done, then you run the install command for Azure CLI:
+brew update && brew install azure-cli
 ```
