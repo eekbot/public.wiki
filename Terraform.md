@@ -35,46 +35,57 @@ terraform {
  ~> 1.0 means the newest code where the numbers in front of the final dot must remain the same. (e.g. 1.0, 1.1, 1.2.2, etc, but not 2.0)
 ```
 
-=Building AWS EC2 Instance=
+## Building AWS EC2 Instance
 
+```
  resource "aws_instance" "this" {
    ami                     = "ami-0dcc1e21636832c5d"
    instance_type           = "m5.large"
    host_resource_group_arn = "arn:aws:resource-groups:us-west-2:012345678901:group/win-testhost"
    tenancy                 = "host"
  }
+```
 
-=Destroying a Resource=
+## Destroying a Resource
 
-*Option 1: The Destroy Command
-*Option 2: Delete the config for the resource and apply
+* Option 1: The Destroy Command
+* Option 2: Delete the config for the resource and apply
 
- terraform destory -target aws_instance.blahec2
+```
+terraform destory -target aws_instance.blahec2
+```
 
-=Output Values=
+## Output Values
 
 The following examples will reference this resource:
 
- <nowiki>resource "aws_instance" "ec2demo" {
+```
+resource "aws_instance" "ec2demo" {
     ami             = "ami-0747e613a2a1ff483"
     instance_type   = "t2.micro"
-}</nowiki>
+}
+```
 
 If I'm not sure what attributes I can look up, this will output everything:
 
- <nowiki>output "BLAH_ALL" {
+```
+output "BLAH_ALL" {
     value = aws_instance.ec2demo
-}</nowiki>
+}
+```
 
 If I only want to recall the instance type to the above AWS instance:
 
- <nowiki>output "BLAH_INSTANCETYPE" {
+```
+output "BLAH_INSTANCETYPE" {
     value = aws_instance.ec2demo.instance_type
-}</nowiki>
+}
+```
 
 If I need to recall an attribute value and attach other text to it, then I need to put it inside "${BLAH}".  See the cidr_blocks value below where I needed to attach "/32" to the end of the output value:
 
- <nowiki>resource "aws_security_group" "allow_icmp" {
+```
+resource "aws_security_group" "allow_icmp" {
   name        = "icmp"
   description = "Allow ICMP inbound traffic"
 
@@ -84,16 +95,19 @@ If I need to recall an attribute value and attach other text to it, then I need 
     to_port          = 0
     protocol         = "icmp"
     cidr_blocks      = ["${aws_instance.ec2demo.public_ip}/32"]
-}</nowiki>
+}
+```
 
-=Variables=
+## Variables
 
-# Set default variables in the variables.tf file.
-# Set specific variable values in the terraform.tfvars file.  If you use a file name other than terraform.tfvars, then you have to specify it in the CLI with the option -var-file="custom.tfvars".
-# Set cli values with -var="BLAHVAR=BLAHVALUE"
-# Set the value in your environment variables.
+1. Set default variables in the variables.tf file.
+2. Set specific variable values in the terraform.tfvars file.  If you use a file name other than terraform.tfvars, then you have to specify it in the CLI with the option -var-file="custom.tfvars".
+3. Set cli values with -var="BLAHVAR=BLAHVALUE"
+4. Set the value in your environment variables.
 * In Windows, use:
-<pre># To set the value:
+
+```
+# To set the value:
 setx TF_VAR_instancetype t2.micro
 
 # To confirm the value:
@@ -115,9 +129,9 @@ echo $TF_VAR_instancetype</pre>
 
 Example:
 docker container run -it --rm -e BLAHNAME=BLAHVALUE -v $PWD:$PWD -w $PWD hashicorp/terraform:1.4 init</pre>
+```
 
-
-==Preference Order==
+## Preference Order
 
 From least preferred to most preferred:
 
@@ -125,7 +139,7 @@ From least preferred to most preferred:
 # terraform.tfvars file, if present
 # any -var CLI flags and variables.tf values, in the order they are provided
 
-==Types==
+## Types
 
 Although not required, it's best practice to specify the type because anyone reading the variables.tf file won't know what's expected without it.
 
@@ -134,9 +148,10 @@ Although not required, it's best practice to specify the type because anyone rea
 # Map - Example: {name: "Evo", age: 5}
 # Number - Example: 15
 
-=Count and Count Index=
+## Count and Count Index
 
- # Example where you can use count:
+```
+# Example where you can use count:
  resource "aws_instance" "ec2demo" {
    ami             = "ami-0747e613a2a1ff483"
    instance_type   = var.instance_type
@@ -146,30 +161,35 @@ Although not required, it's best practice to specify the type because anyone rea
    }
  }
 
- # Consider using the count index on a list variable
+# Consider using the count index on a list variable
  variable "blahName" {
    type    = list
    default = ["blah1", "bleh", "blue"]
  }
  
- # Then put this in your terrform file:
+# Then put this in your terrform file:
  var.blahName[count.index]
+```
 
-=Conditional Expressions=
+## Conditional Expressions
 
- # Format of the conditional expression:
+```
+# Format of the conditional expression:
  condition ? true_val : false_val
+```
 
 If the condition is true, then the result is true_val.  Else, it's the false_val.
 
- # In this example, b/c "istest" == false, the count will be 0 and the aws_instance will not be created 
+```
+# In this example, b/c "istest" == false, the count will be 0 and the aws_instance will not be created 
 
- variable "istest" {
+variable "istest" {
    default = false
- }
+}
  
- resource "aws_instance" "dev" {
+resource "aws_instance" "dev" {
    ami = "1234"
    instance_type = "t2.micro"
    count = var.istest == true ? 1 : 0
- }
+}
+```
