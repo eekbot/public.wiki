@@ -7,6 +7,7 @@ aaa authorization exec authentication-server auto-enable
 
 ## Moving A Capture From A Cisco ASA Context To The Sys Context 
 
+```
 BLAH-CTXT1# show cap
 
 1234-BLAH:
@@ -34,6 +35,7 @@ Directory of disk0:/
 [output cut]
 
 BLAH-CTXT1#
+```
 
 ## Pulling A File From A Cisco ASA To A Linux Server
 ```
