@@ -1,3 +1,14 @@
+## Choosing SSH Cipher Upon Login
+
+```
+[BLAHUSER@BASTION ~]$ ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 10.11.12.13
+Unable to negotiate with 10.11.12.13 port 22: no matching MAC found. Their offer: hmac-sha1
+
+[BLAHUSER@BASTION  ~]$ ssh -m hmac-sha1 -A 10.11.12.13
+Nexus 5000 Switch
+Password:
+```
+
 ## Going Directly Into Enable Mode
 
 ```
