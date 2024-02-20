@@ -22,4 +22,12 @@ Rules updated (v6)
 netadmin@az700-vm01:~$ sudo ufw allow 'Apache Full'
 Rules updated
 Rules updated (v6)
+
+# Verifies process status:
+netadmin@az700-vm01:~$ systemctl status apache2
+
+# Automatically starts httpd service on boot:
+netadmin@az700-vm01:~$ sudo systemctl enable apache2
+Synchronizing state of apache2.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install enable apache2
 ```
