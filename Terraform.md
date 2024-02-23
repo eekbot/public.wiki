@@ -1,3 +1,7 @@
+## Building a VM And Running Scripts on It
+
+https://medium.com/@jorge.gongora2610/how-to-set-up-an-apache-web-server-on-azure-using-terraform-f7498daa9d66
+
 ## Initializing Inside Terraform Docker Container
 
 This should build a container, mount the current directory inside the container, change to that directory in the container, and then run the init command.
