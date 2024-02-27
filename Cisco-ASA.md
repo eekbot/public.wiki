@@ -1,3 +1,20 @@
+## Checking Tunnel Status
+
+```
+BLAHFW# sh vpn-sessiondb l2l filter ipaddress 13.14.15.16
+
+Session Type: LAN-to-LAN
+
+Connection   : 13.14.15.16
+Index        : 3415                   IP Addr      : 13.14.15.16
+Protocol     : IKEv2 IPsec
+Encryption   : IKEv2: (1)AES256  IPsec: (2)AES256
+Hashing      : IKEv2: (1)SHA256  IPsec: (2)SHA256
+Bytes Tx     : 6991751                Bytes Rx     : 13100229
+Login Time   : 03:03:00 MST Tue Feb 27 2024
+Duration     : 10h:47m:03s
+```
+
 ## Choosing SSH Cipher Upon Login
 
 ```
