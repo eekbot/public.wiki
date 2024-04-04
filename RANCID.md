@@ -14,3 +14,42 @@ Retrieving key from file:///etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-7
 
 [root@phpipam ~]# sudo yum -y --nogpgcheck install rancid
 
+[root@phpipam ~]# groupadd backup
+You have mail in /var/spool/mail/root
+[root@phpipam ~]# useradd -g backup -c "Device Backups" -d /home/rancid rancid
+useradd: user 'rancid' already exists
+
+[root@phpipam ~]# usermod -g backup -c "Device Backups" -d /home/rancid rancid
+useradd: user 'rancid' already exists
+
+[root@phpipam rancid]# cp /usr/share/rancid/cloginrc.sample /home/rancid/.cloginrc
+[root@phpipam rancid]# ls -al
+total 16
+drwx------  2 rancid backup   79 Apr  4 08:56 .
+drwxr-xr-x. 4 root   root     37 Apr  3 22:01 ..
+-rw-------  1 rancid backup   18 Apr  3 22:01 .bash_logout
+-rw-------  1 rancid backup  193 Apr  3 22:01 .bash_profile
+-rw-------  1 rancid backup  231 Apr  3 22:01 .bashrc
+-rw-r--r--  1 root   root   3948 Apr  4 08:56 .cloginrc
+[root@phpipam rancid]# chmod 0640 /home/rancid/.cloginrc
+You have mail in /var/spool/mail/root
+[root@phpipam rancid]# chown -R rancid:backup /home/rancid/.cloginrc
+[root@phpipam rancid]# chown -R rancid:backup /usr/share/rancid/
+[root@phpipam rancid]# chmod 775 /usr/share/rancid/
+[root@phpipam rancid]# su - rancid
+
+[root@phpipam rancid]# yum install --nogpgcheck cvs
+Loaded plugins: fastestmirror, langpacks
+
+[rancid@phpipam ~]$ /bin/rancid-cvs
+[rancid@phpipam ~]$ ls -al /var/rancid
+total 16
+drwxr-x---   6 rancid rancid  121 Apr  4 10:24 .
+drwxr-xr-x. 23 root   root   4096 Apr  4 10:24 ..
+-rw-r--r--   1 rancid rancid   18 Mar 31  2020 .bash_logout
+-rw-r--r--   1 rancid rancid  193 Mar 31  2020 .bash_profile
+-rw-r--r--   1 rancid rancid  231 Mar 31  2020 .bashrc
+drwxrwxr-x   3 rancid backup   21 Apr  4 10:24 CVS
+drwxr-x---   3 rancid backup   95 Apr  4 10:13 Firewalls
+drwxr-x---   3 rancid backup   95 Apr  4 10:13 Routers
+drwxr-x---   3 rancid backup   95 Apr  4 10:13 Switches
