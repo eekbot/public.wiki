@@ -1,7 +1,7 @@
 RANCID
 
 Update yum database
-<pre>sudo yum makecache</pre>
+<pre>sudo yum makecache
 
 Install RANCID
 
@@ -53,3 +53,4 @@ drwxrwxr-x   3 rancid backup   21 Apr  4 10:24 CVS
 drwxr-x---   3 rancid backup   95 Apr  4 10:13 Firewalls
 drwxr-x---   3 rancid backup   95 Apr  4 10:13 Routers
 drwxr-x---   3 rancid backup   95 Apr  4 10:13 Switches
+</pre>
