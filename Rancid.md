@@ -53,4 +53,10 @@ drwxrwxr-x   3 rancid backup   21 Apr  4 10:24 CVS
 drwxr-x---   3 rancid backup   95 Apr  4 10:13 Firewalls
 drwxr-x---   3 rancid backup   95 Apr  4 10:13 Routers
 drwxr-x---   3 rancid backup   95 Apr  4 10:13 Switches
+
+
+phxmitpipam02 /root # crontab -e -u rancid
+no crontab for rancid - using an empty one
+# run rancid-run daily at 3:02
+2 3 * * * /bin/rancid-run
 </pre>
