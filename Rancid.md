@@ -55,8 +55,13 @@ drwxr-x---   3 rancid backup   95 Apr  4 10:13 Routers
 drwxr-x---   3 rancid backup   95 Apr  4 10:13 Switches
 
 
-phxmitpipam02 /root # crontab -e -u rancid
-no crontab for rancid - using an empty one
-# run rancid-run daily at 3:02
-2 3 * * * /bin/rancid-run
+# APPARENTLY THERE WAS ALREADY AN HOURLY CRON RUNNING FOR RANCID, SO I MODIFIED THAT TO MAKE IT DAILY INSTEAD
+phxmitpipam02 /etc/cron.d # vi rancid
+SHELL=/bin/bash
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=root
+HOME=/var/rancid
+# Run config differ hourly
+2 4 * * * rancid /usr/libexec/rancid/rancid-run
+3 3 * * * rancid /usr/bin/find /var/log/rancid -type f -mtime +30 -exec /usr/bin/rm {} \;
 </pre>
