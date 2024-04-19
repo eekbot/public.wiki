@@ -1,6 +1,6 @@
 ## Add Static Route
 
-<pre>network ip add mgmt -d <DST IP Address/Subnet Mask> -g <Gateway IP address></pre>
+<pre>network ip add mgmt -d \<DST IP Address/Subnet Mask> -g \<Gateway IP address\></pre>
 
 
 ## View Routing Table
