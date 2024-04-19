@@ -5,8 +5,7 @@ network ip add mgmt -d <DST IP Address/Subnet Mask> -g <Gateway IP address>
 
 ## View Routing Table
 
-`
-[appadmin@PHXMITCP02]# network ip list
+`[appadmin@PHXMITCP02]# network ip list
 =======================================================================
                         IP Rule Information
 -----------------------------------------------------------------------
@@ -46,5 +45,4 @@ default via 156.55.15.1 dev eth1
                Route Information for Table IPSec(220)
 -----------------------------------------------------------------------
 
-=======================================================================
-`
+=======================================================================`
