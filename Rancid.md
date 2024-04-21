@@ -72,7 +72,7 @@ HOME=/var/rancid
 Official link for reference:  https://opengear.zendesk.com/hc/en-us/articles/216369543-RANCID-Support
 
 Summary of steps in the link:
-1) Move the contents of the zip file (oglogin, ograncid, and ssh-serial-console-wrapper) into the same directory as clogin.  In my case, it was /usr/libexec/rancid
+1) Download the zip file in the link, and move the contents of the zip file (oglogin, ograncid, and ssh-serial-console-wrapper) into the same directory as clogin.  In my case, it was /usr/libexec/rancid
 2) Edit the rancid.types.conf file with these two lines:
 opengear;script;ograncid
 opengear;login;oglogin 
