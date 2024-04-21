@@ -1,9 +1,9 @@
-RANCID
+# RANCID
 
 Update yum database
 <pre>sudo yum makecache
 
-Install RANCID
+## Install RANCID
 
 sudo yum -y install rancid
 
@@ -65,3 +65,15 @@ HOME=/var/rancid
 2 4 * * * rancid /usr/libexec/rancid/rancid-run
 3 3 * * * rancid /usr/bin/find /var/log/rancid -type f -mtime +30 -exec /usr/bin/rm {} \;
 </pre>
+
+
+## Monitoring Opengear devices
+
+Official link for reference:  https://opengear.zendesk.com/hc/en-us/articles/216369543-RANCID-Support
+
+Summary of steps in the link:
+1) Move the contents of the zip file (oglogin, ograncid, and ssh-serial-console-wrapper) into the same directory as clogin.  In my case, it was /usr/libexec/rancid
+2) Edit the rancid.types.conf file with these two lines:
+opengear;script;ograncid
+opengear;login;oglogin 
+3) Add devices with the device type "opengear"
