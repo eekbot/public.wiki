@@ -60,6 +60,24 @@ Link for reference: https://www.arubanetworks.com/techdocs/ClearPass/6.11/Instal
 
 Clearpass code underwent drastic changes, so you can't do a typical upgrade.  Instead, you need to build the clearpass from scratch on the new code.
 
-Here are some key notes:
+Here are some key notes.  For the purposes of the discussion, I'm going to call the old boxes prod subscriber and publisher, and the new boxes eval publisher and eval subscriber.  Note, however, that the eval subscriber will actually be in publisher mode all the way up until the clustering at the end.  Also, I will continue referring to the eval boxes as eval even after they are moved into production.
 
-1) The strategy we used was to build 2 new vms on a different ip in the same network on the new code with temp eval licenses. WE DID NOT CLUSTER THE EVAL BOXES.  Then we backed up the configs on the prod publisher, and then imported into the eval publisher only.  During the migration, we shut down the prod nics (first the subscriber, tested, and then the publisher), and updated the IPs of the eval publisher to steal the prod pub's ips.  Once that was confirmed to be working, we re-IP'd the eval subscriber (still with a blank config).  Once that was up, then we re-added static routes b/c the re-ip deleted the old routes.  Then we clustered the eval boxes together.  Once clustering was up, we re-licensed the eval boxes with the converted prod licenses.
+Prep work:
+- We had the legacy single-line format for the prod licenses, so we needed to open a TAC case to have that converted to the multi-line format.
+- We created two VMs on the new code, with different IPs on the same networks as prod, and with temp eval licenses.
+- DO NOT CLUSTER THE EVAL BOXES BEFOREHAND.  This caused a lot of problems that even reverting the snapshot couldn't fix.
+- We backed up the config on both prod boxes, but we only restored the prod publisher onto the eval publisher.  We kept the eval subscriber as blank as possible with the intention of having the clustering provide the configuration later.
+- We generated and imported new HTTPS RSA certificates for each eval box using the new name and without the IP in the SAN.  We also exported the prod certificate from the Trust List, and moved it into the Trust list on the eval boxes.
+- Note the static routes on both boxes.
+
+Cutover Window:
+- Look for a device that auth'd into the prod subscriber (JAX).  We chose Panorama for our test. Test login to make sure it works now.  
+- Shut down the prod subscriber vnics first (JAX).  Tested login to Panorama and make sure the access tracker shows it going to PHX.  Note: the access tracker was broken if I included JAX CP in the search.
+- Shut down the prod publisher vnics (PHX).  Tested login to Panorama with AD (failed) and then with local auth (successful).
+- With the vnics still shut down, update the IPs of the eval publisher to re-use the prod publisher's IPs.  You can only change one IP at a time in the GUI, so we did the mgmt IP first, and then the data IP.  Changing the data IP took a few minutes to restore.  Once it comes up, test your login back to Panorama.  It should work again with AD creds.
+- Now change the IPs of the eval subscriber to re-use the IPs of the prod subscriber.  As with the publisher, we did mgmt IP first, and then the data IP.  Note that once you steal the mgmt IP, devices that point to JAX CP will be broken.
+- Once the eval subscriber comes back online after the IP changes, update the static routes on both eval boxes.  We believe the static routes were removed during the IP change.  We wanted both mgmt networks to routes to each other over the mgmt networks for clustering.
+- Once the static routes are in place, turn the eval subscriber into a subscriber of the eval publisher (which took over the prod function).
+- When clustering completes, test panorama again.
+- If testing looks okay, now import the converted licenses onto the eval boxes.
+- Under the software updates section, we had to re-generate the API token to talk to clearpass.
