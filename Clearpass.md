@@ -1,3 +1,10 @@
+## Changing IP Address
+
+Note: Updating the IP address will remove the static routes, so you need to re-add them.  Also, if you change the IP in the GUI, it will only accept one IP change at a time.  We did the MGMT IP update first.
+
+``configure ip mgmt 156.55.10.159 netmask 255.255.255.128 gateway 156.55.10.129
+configure ip data 156.55.15.25 netmask 255.255.255.192 gateway 156.55.15.1``
+
 ## Add Static Route
 
 ``network ip add mgmt -d <DST IP Address/Subnet Mask> -g <Gateway IP address>``
