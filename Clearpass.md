@@ -53,3 +53,13 @@ default via 156.55.15.1 dev eth1
 -----------------------------------------------------------------------
 
 =======================================================================</pre>
+
+## Upgrading from 6.10 to 6.11
+
+Link for reference: https://www.arubanetworks.com/techdocs/ClearPass/6.11/Installation-Guide/Content/UpgradeUpdate/Up-Installation-6-11-x.htm
+
+Clearpass code underwent drastic changes, so you can't do a typical upgrade.  Instead, you need to build the clearpass from scratch on the new code.
+
+Here are some key notes:
+
+1) The strategy we used was to build 2 new vms on a different ip in the same network on the new code with temp eval licenses. WE DID NOT CLUSTER THE EVAL BOXES.  Then we backed up the configs on the prod publisher, and then imported into the eval publisher only.  During the migration, we shut down the prod nics (first the subscriber, tested, and then the publisher), and updated the IPs of the eval publisher to steal the prod pub's ips.  Once that was confirmed to be working, we re-IP'd the eval subscriber (still with a blank config).  Once that was up, then we re-added static routes b/c the re-ip deleted the old routes.  Then we clustered the eval boxes together.  Once clustering was up, we re-licensed the eval boxes with the converted prod licenses.
