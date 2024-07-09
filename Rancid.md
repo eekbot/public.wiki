@@ -63,10 +63,40 @@ MAILTO=root
 HOME=/var/rancid
 # Run config differ hourly
 2 4 * * * rancid /usr/libexec/rancid/rancid-run
-3 3 * * * rancid /usr/bin/find /var/log/rancid -type f -mtime +30 -exec /usr/bin/rm {} \;
+3 3 * * * rancid /usr/bin/find /var/log/rancid -type f -mtime +30 -exec /usr/bin/rm {} \;</pre>
 
 
-# MAIL SETUP
+## MAIL SETUP
+
+By default, whenever rancid has a failed backup, it's supposed to send an email.  So we need need to configure the email address it sends to, which sounds easy, but then there were a bunch of roadblocks along the way.
+
+<pre>
+Before we get started, make sure any firewalls in the path are allowing SMTP (usually tcp-25) and if you're using an SMTP relay, make sure your server is whitelisted.
+
+Speaking of smtp relays, you want to make sure your server is pointing to that in the /etc/postfix/main.cf file.  There should be a line like this:
+
+relayhost = mailRelay.contoso.com
+
+If this mail relay has a different domain than the rancid server, then it becomes more involved.  More on that later.
+
+Next, make sure you're pointing the /etc/rancid/rancid.conf file to the right path for sendmail:
+SENDMAIL="/usr/sbin/sendmail"
+
+Then you want to set up aliases for each group in the /etc/aliases file.  Your entries should look like this per group:
+
+rancid-group1:       blah@contoso.com
+rancid-admin-group1: blahAdminGroup@contoso.com
+
+I believe that should be enough if your rancid server is on the same contoso.com domain.  Then you would just restart postfix with "systemctl restart postfix" and you should be good.... I think?  Unfortunately for me, my server and relay were on different domains so I had to keep troubleshooting.
+
+Chances are, the smtp relay server only accepts mail requests from its own domain.  If your server is on domain1.com, but the relay is on domain2.com, then rancid will send the email with a source of rancid@domain1.com, and the smtp relay won't like that domain and drop it.  So the next problem to solve was getting rancid to send with a domain of domain2.com instead of its own domain.
+
+For that, I added a line in the /etc/postfix/main.cf file that looked like this:
+
+myorigin = domain2.com
+
+Once that's there, then rancid sends the email with a source of rancid@domain2.com, but the aliases are broken because the /etc/aliases file only works for local domains.
+
 # You want to add to /etc/postfix/virtual the line (notice, no colon):
 
 rancid-mygroup              user@contoso.com
