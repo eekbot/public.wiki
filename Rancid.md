@@ -64,6 +64,33 @@ HOME=/var/rancid
 # Run config differ hourly
 2 4 * * * rancid /usr/libexec/rancid/rancid-run
 3 3 * * * rancid /usr/bin/find /var/log/rancid -type f -mtime +30 -exec /usr/bin/rm {} \;
+
+
+# MAIL SETUP
+# You want to add to /etc/postfix/virtual the line (notice, no colon):
+
+rancid-mygroup              user@contoso.com
+rancid-mygroup@contoso.com  user@contoso.com  
+
+Then create the hash:
+
+postmap hash:/etc/postfix/virtual
+
+Then add line to /etc/postfix/main.cf:
+
+virtual_alias_maps = hash:/etc/postfix/virtual
+
+# Restart Postfix and test. Emails sent to rancip-mygroup should get sent to user@contoso.com.
+
+SERVERBLAH /root # systemctl restart postfix
+
+
+# TEST AGAINST A DEVICE THAT DOESN'T WORK
+SERVERBLAH /root # sudo su - rancid
+Last login: Tue Jul  9 14:36:22 MST 2024 on pts/0
+
+[rancid@SERVERBLAH ~]$ rancid-run -r deviceblah01
+[rancid@SERVERBLAH ~]$ exit
 </pre>
 
 
