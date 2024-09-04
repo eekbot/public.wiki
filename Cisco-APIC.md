@@ -4,4 +4,4 @@ Use this as your username, and then use your admin password:  apic#fallback\admi
 
 ## Obtain a List of All EPGs
 
-apic01# moquery -c fvAEPg | egrep "^dn\ "
+<pre>apic01# moquery -c fvAEPg | egrep "^dn\ "</pre>
