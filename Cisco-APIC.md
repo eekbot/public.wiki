@@ -17,7 +17,7 @@ Another link to upgrade the CIMC with pictures (and lists the default password):
 https://community.cisco.com/t5/data-center-documents/apic-cimc-upgrade-procedure/ta-p/3216002
 
 Brief summary of steps:
-  1) Power down APIC in GUI; System > Controllers > Right-click APIC > shutdown
+  1) Power down APIC in GUI; System > Controllers > Right-click APIC > shutdown (best to perform from a different APIC than the one you're shutting down)
   2) Log into CIMC KVM and mount UCE image to DVD
     a. Go to Virtual Media > Activate
     b. Virtual Devices > Virtual Media
