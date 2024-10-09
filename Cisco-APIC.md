@@ -1,6 +1,8 @@
 ## How Log In With Local Admin Credentials
 
-Use this as your username, and then use your admin password:  apic#fallback\admin
+Use this as your username, and then use your admin password:  
+
+<pre>apic#fallback\admin</pre>
 
 ## Obtain a List of All EPGs
 
