@@ -25,3 +25,12 @@ Brief summary of steps:
   3) Power On and mash F6, and boot from DVD (wait about 25 min)
   4) When the Cisco Host Utility appears:  Click Update all (wait about 20 min)
   5) Click Exit when updates are done (wait about 40 min)
+
+## APIC Upgrade
+
+Do your pre-upgrade validations/backups/etc.  Once you upgrade the APICs, you shouldn't make any changes in ACI until the switches are upgraded too, so do those close together in timing.
+
+  1) Upload images: Admin > Firmware > Images > Wrench > Upload & browses to the image
+  2) Admin > Firmware > Infrastructure > Controllers > Wrench > Schedule Controller Upgrade
+  3) Check box for the agreement, and Ignore compatiblity check. Then select upgrade now. (12:05pm)
+(Optional) Log into an APIC that's not upgrading and refresh the Admin > Firmware > Infrastructure > Controllers  page to see progress.  Node1 took 37 min (12:42pm); Node 2 took 20 min. Node 3 another 20 min.
