@@ -37,7 +37,7 @@ Do your pre-upgrade validations/backups/etc.  Once you upgrade the APICs, you sh
 
 ## ACI Upgrade
 
-  1) Admin > Firmware > Infrastructure > Nodes > Wrench > Schedule Node Upgrade
+  1) Admin > Firmware > Infrastructure > Nodes > Wrench > Schedule Node Upgrade<br>
     Timing: Stopped recording at 3:16 ; lost neighbors at 3:23 when leaf201 went down; spine101 went down at 3:29?  leaf201 came back up at 3:32 ; spine101 came back at 3:41 (12min)
 
   2) Repeated step 1) for the evens; 3:44 started pre-validation checks
