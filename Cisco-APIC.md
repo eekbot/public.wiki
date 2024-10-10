@@ -34,3 +34,10 @@ Do your pre-upgrade validations/backups/etc.  Once you upgrade the APICs, you sh
   2) Admin > Firmware > Infrastructure > Controllers > Wrench > Schedule Controller Upgrade
   3) Check box for the agreement, and Ignore compatiblity check. Then select upgrade now. (12:05pm)
 (Optional) Log into an APIC that's not upgrading and refresh the Admin > Firmware > Infrastructure > Controllers  page to see progress.  Node1 took 37 min (12:42pm); Node 2 took 20 min. Node 3 another 20 min.
+
+## ACI Upgrade
+
+  1) Admin > Firmware > Infrastructure > Nodes > Wrench > Schedule Node Upgrade
+    Timing: Stopped recording at 3:16 ; lost neighbors at 3:23 when leaf201 went down; spine101 went down at 3:29?  leaf201 came back up at 3:32 ; spine101 came back at 3:41 (12min)
+
+  2) Repeated step 1) for the evens; 3:44 started pre-validation checks
