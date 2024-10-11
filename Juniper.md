@@ -19,7 +19,7 @@ efk273@firewall# set security flow traceoptions packet-filter p1 destination-pre
 efk273@firewall# commit
 {primary:node1}[edit]
 efk273@firewall# run show log jtac | match p1
-``
+```
 
 The following command can be used to view real-time TCP traffic getting through the FW. Note that while you can't see UDP traffic or blocked traffic, this method may be preferred if you want to prove that a FW rule exists for the desired traffic, while avoiding having to run a commit.
 
