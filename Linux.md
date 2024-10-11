@@ -64,3 +64,41 @@ The -C and -W (both in caps) switches make it so that the captures will be 25 mb
 I'll assume the host & port portions are intuitive, but note that if you want to combine those option and need a parentheses, there's a backslash in front of the parentheses to escape that character.
 
 To end the capture, use <ctrl + c>
+
+# Performing a GET with Telnet
+
+```
+telnet 10.68.32.140 80
+
+GET /heartbeat HTTP/1.1
+host: test.blah.com
+
+and hit return twice
+```
+
+```
+$ telnet 10.14.33.32 80
+Trying 10.14.33.32...
+Connected to 10.14.33.32.
+Escape character is '^]'.
+GET /heartbeat HTTP/1.1
+host: server.blah.com
+
+HTTP/1.1 404 Not Found
+Date: Tue, 21 Jan 2014 23:18:59 GMT
+Server: Apache-Coyote/1.1
+Content-Type: text/html;charset=utf-8
+Content-Length: 255
+Via: 1.1 server.int.blah.com
+Connection: close
+
+<html><head><title>WebSphere Message Brokers error report</title></head>
+<body><h1>HTTP Status 404 - Resource Not Found</h1>
+URI /URI/heartBeat does not map to any message flow in broker MBQA01<p>
+<h3>WebSphere Message Broker 8001</h3>M/body></html>
+
+Connection closed by foreign host.
+
+[user@device]
+/home/user
+```
