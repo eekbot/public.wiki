@@ -25,7 +25,7 @@ The following command can be used to view real-time TCP traffic getting through 
 
 ```
 {primary:node1}[edit]
-user@firewall&gt;show security flow session source-prefix 1.2.3.4 destination-prefix 4.3.2.1
+user@firewall> show security flow session source-prefix 1.2.3.4 destination-prefix 4.3.2.1
 ```
 
 The following command will display the traffic that passes through the interface specified:
