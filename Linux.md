@@ -31,3 +31,10 @@ netadmin@az700-vm01:~$ sudo systemctl enable apache2
 Synchronizing state of apache2.service with SysV service script with /lib/systemd/systemd-sysv-install.
 Executing: /lib/systemd/systemd-sysv-install enable apache2
 ```
+
+# NMAP Commands
+```
+nmap -sV --script ssl-enum-ciphers -p 443 <host>
+
+nmap -sV --script ssh2-enum-algos -p 22 <host>
+```
