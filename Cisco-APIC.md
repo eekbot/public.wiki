@@ -43,3 +43,18 @@ Do your pre-upgrade validations/backups/etc.  Once you upgrade the APICs, you sh
   1) Admin > Firmware > Switches > ???
 
   2) Repeated step 1) for the evens; 3:44 started pre-validation checks
+
+## Adding a New Leaf
+
+These are some untested steps that I jotted down from what Steve sent me in an email for the addition of border leaf switches 303 & 304:
+
+Fabric Policies > Switches > Leaf Switches > Profiles > New Leaf Profile for 303-304
+Fabric Policies > Switches > Leaf Switches > Add to Policy Group > pg-leaf-ch > Add new profile here
+
+Management Tenant > Node Management Addresses > Static Node Management Addresses > 10.xx.xx.xx - lf-303
+Management Tenant > Node Management Addresses > Static Node Management Addresses > 10.xx.xx.xx - lf-304
+
+Access Policies > Interfaces > Leaf Interfaces > Profiles > lf-303
+Access Policies > Interfaces > Leaf Interfaces > Profiles > lf-304
+Access Policies > Interfaces > Leaf Interfaces > Profiles > lf-303-304
+Access Policies > Policies > Switch > Virtual Port Channel default > Add new leaf vpn group/profiles
