@@ -7,6 +7,8 @@ show configuration groups junos-defaults applications
 ## Packet Captures
 
 The following commands will set up a packet capture to help you view real-time traffic.
+
+```
 {primary:node1}[edit]
 efk273@firewall# set security flow traceoptions file jtac size 2M
 {primary:node1}[edit]
@@ -17,9 +19,15 @@ efk273@firewall# set security flow traceoptions packet-filter p1 destination-pre
 efk273@firewall# commit
 {primary:node1}[edit]
 efk273@firewall# run show log jtac | match p1
+``
+
 The following command can be used to view real-time TCP traffic getting through the FW. Note that while you can't see UDP traffic or blocked traffic, this method may be preferred if you want to prove that a FW rule exists for the desired traffic, while avoiding having to run a commit.
+
+```
 {primary:node1}[edit]
 user@firewall&gt;show security flow session source-prefix 1.2.3.4 destination-prefix 4.3.2.1
+```
+
 The following command will display the traffic that passes through the interface specified:
 
 ```
