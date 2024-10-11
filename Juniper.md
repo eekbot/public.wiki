@@ -53,3 +53,11 @@ Use <no-resolve> to avoid reverse lookups on IP addresses.
 ```
 request system storage cleanup dry-run
 ```
+
+## Gathering Support Files For JTAC
+
+```
+request support information | save /var/tmp/RSI-10-25-21.tgz
+
+file archive compress source /var/log/* destination /var/tmp/Log-10-25-21-node0.tgz
+```
