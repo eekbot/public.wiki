@@ -46,3 +46,10 @@ Use <no-resolve> to avoid reverse lookups on IP addresses.
 15:48:40.832149 Out IP truncated-ip - 200 bytes missing! firewall.fis.edu.ssh > 1.2.26.15.37664: P 128:336(208) ack 1 win 33304 <nop,nop,timestamp 1394626239 3753503593>
 
 [output cut]
+```
+
+## Clearing Disk Space
+
+```
+request system storage cleanup dry-run
+```
