@@ -21,18 +21,20 @@ The following command can be used to view real-time TCP traffic getting through 
 {primary:node1}[edit]
 user@firewall&gt;show security flow session source-prefix 1.2.3.4 destination-prefix 4.3.2.1
 The following command will display the traffic that passes through the interface specified:
+
+```
 {primary:node1}[edit]
 user@firewall# run monitor traffic interface reth2
-verbose output suppressed, use &lt;detail&gt; or &lt;extensive&gt; for full protocol decode
-Address resolution is ON. Use &lt;no-resolve&gt; to avoid any reverse lookup delay.
+verbose output suppressed, use <detail> or <extensive> for full protocol decode
+Address resolution is ON. Use <no-resolve> to avoid any reverse lookup delay.
 Address resolution timeout is 4s.
 Listening on reth2, capture size 96 bytes
 
 Reverse lookup for 1.2.3.4 failed (check DNS reachability).
 Other reverse lookup failures will not be reported.
-Use &lt;no-resolve&gt; to avoid reverse lookups on IP addresses.
+Use <no-resolve> to avoid reverse lookups on IP addresses.
 
-15:48:40.832005 Out IP truncated-ip - 120 bytes missing! firewall.fis.edu.ssh &gt; 1.2.26.15.37664: P 1724361032:1724361160(128) ack 3619542892 win 33304 &lt;nop,nop,timestamp 1394626239 3753503593&gt;
-15:48:40.832149 Out IP truncated-ip - 200 bytes missing! firewall.fis.edu.ssh &gt; 1.2.26.15.37664: P 128:336(208) ack 1 win 33304 &lt;nop,nop,timestamp 1394626239 3753503593&gt;
+15:48:40.832005 Out IP truncated-ip - 120 bytes missing! firewall.fis.edu.ssh > 1.2.26.15.37664: P 1724361032:1724361160(128) ack 3619542892 win 33304 <nop,nop,timestamp 1394626239 3753503593>
+15:48:40.832149 Out IP truncated-ip - 200 bytes missing! firewall.fis.edu.ssh > 1.2.26.15.37664: P 128:336(208) ack 1 win 33304 <nop,nop,timestamp 1394626239 3753503593>
 
 [output cut]
