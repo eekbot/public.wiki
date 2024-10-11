@@ -33,6 +33,15 @@ Password:
 aaa authorization exec authentication-server auto-enable
 ```
 
+## Creating A Capture
+
+device# capture blah interface inside match ip host 1.2.3.4 host 4.3.2.1
+device# show cap
+device# show capture blah
+
+## Removing the Capture
+device# no cap blah
+
 ## Moving A Capture From A Cisco ASA Context To The Sys Context 
 
 ```
