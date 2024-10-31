@@ -1,3 +1,4 @@
+<pre>
 # Created a directory called MediaWiki
 
 # Create a directory called images within that directory.
@@ -62,3 +63,4 @@ volumes:
     - Password: blahpassword
 
 # After the install, download the LocalSettings.php file and move it to the same directory as my docker-compose.yml file.
+</pre>
