@@ -1,6 +1,20 @@
+Here's a link to a free course I took:
+
+https://courses.devopsdirective.com/docker-beginner-to-pro/lessons/04-using-3rd-party-containers/01-data-persistence
+
+I will be taking some excerpts from there.
+
 <pre>
-# Volume Data Locations
-On linux it would be at /var/lib/docker/volumes... but remember, on docker desktop, Docker runs a linux virtual machine.
+# How to View Data Inside Mounted Volumes on Mac
+
+We can now create a new container and mount the existing volume to confirm the file persisted:
+
+# Create a new container and mount the volume into the container filesystem
+docker run  -it --rm --mount source=my-volume,destination=/my-data/ ubuntu:22.04
+cat my-data/hello.txt # This time it succeeds!
+exit
+
+Where is this data located? On linux it would be at /var/lib/docker/volumes... but remember, on docker desktop, Docker runs a linux virtual machine.
 
 One way we can view the filesystem of that VM is to use a [container image](https://hub.docker.com/r/justincormack/nsenter1) created by justincormat that allows us to create a container within the namespace of PID 1. This effectively gives us a container with root access in that VM.
 
@@ -17,6 +31,5 @@ cat /var/lib/docker/volumes/my-volume/_data/hello.txt # Woohoo! we found our dat
 This approach can then be used to mount a volume at the known path where a program persists its data:
 
 # Create a container from the postgres container image and mount its known storage path into a volume named pgdata
-docker run -it --rm -v pgdata:/var/lib/postgresql/data -e POSTGRES_PASSWORD=foobarbaz postgres:15.1-alpine
+docker run -it --rm -v pgdata:/var/lib/postgresql/data -e POSTGRES_PASSWORD=foobarbaz postgres:1
 </pre>
-
