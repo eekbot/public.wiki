@@ -1,6 +1,9 @@
 Here's a link to a free course I took:
 
+https://www.youtube.com/watch?v=RqTEHSBrYFw&t=8336s
 https://courses.devopsdirective.com/docker-beginner-to-pro/lessons/04-using-3rd-party-containers/01-data-persistence
+
+https://github.com/sidpalas/devops-directive-docker-course
 
 I will be taking some excerpts from there.
 
