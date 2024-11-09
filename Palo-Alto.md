@@ -126,8 +126,13 @@ set shared ssl-tls-service-profile GlobalProtect protocol-settings auth-algo-sha
 set shared ssl-tls-service-profile GlobalProtect protocol-settings keyxchg-algo-rsa no
 ```
 
-## Viewing IPSEC Tunnel Logs
-
+## Tunnel Troubleshooting
 ```
+# Viewing IPSEC Tunnel Logs
+
 FIREWALL> tail follow yes mp-log ikemgr.log
+
+# Sending Test Traffic
+
+FIREWALL> test vpn ike-sa
 ```
