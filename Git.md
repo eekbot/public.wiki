@@ -1,6 +1,8 @@
 Reference:
 https://kbroman.org/github_tutorial/pages/init.html
 
+The following is a messy copy/paste job from that link:
+
 [git/github guide](https://kbroman.org/github_tutorial)
 Start a new git repository
 Your first instinct, when you start to do something new, should be git init. You’re starting to write a new paper, you’re writing a bit of code to do a computer simulation, you’re mucking around with some new data … anything: think git init.
