@@ -91,3 +91,17 @@ Identity added: .ssh/id_ed25519 (efkim7+github@gmail.com)
 
 # Add the SSH key to your github profile setting under the SSH and GPG Key Section in your profile.
 </pre>
+
+# Performing a Pull
+
+<pre>
+# First make sure you have your SSH key set up.  The next two steps are only performed the first time you perform the pull.  Change directory to the directory that you want to pull to.
+
+$ git init
+Initialized empty Git repository in C:/Users/efkim/Documents/Documentation/.git/
+
+$ git remote add origin git@github.com:eekbot/documentation
+
+$ git pull origin main
+From github.com:eekbot/documentation
+ * branch            main       -> FETCH_HEAD
