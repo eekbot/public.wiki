@@ -52,9 +52,9 @@ CC BY   [Karl Broman](https://kbroman.org/)
 # Generating an SSH Key
 
 <pre>
-Windows 10
+# Windows 10
 
-Open Git Bash. Run the following command to create the SSH key. 
+# Open Git Bash. Run the following command to create the SSH key. 
 
 $ ssh-keygen -t ed25519 -C 'efkim7+github@gmail.com'
 Generating public/private ed25519 key pair.
