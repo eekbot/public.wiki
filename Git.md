@@ -95,7 +95,8 @@ Identity added: .ssh/id_ed25519 (efkim7+github@gmail.com)
 # Performing a Pull
 
 <pre>
-# First make sure you have your SSH key set up.  The next two steps are only performed the first time you perform the pull.  Change directory to the directory that you want to pull to.
+# First make sure you have your SSH key set up.  Change directory to the directory that you want to pull to.
+The next two steps are only performed the first time you perform the pull.
 
 $ git init
 Initialized empty Git repository in C:/Users/efkim/Documents/Documentation/.git/
@@ -105,3 +106,4 @@ $ git remote add origin git@github.com:eekbot/documentation
 $ git pull origin main
 From github.com:eekbot/documentation
  * branch            main       -> FETCH_HEAD
+</pre>
