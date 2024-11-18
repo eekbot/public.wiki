@@ -47,3 +47,45 @@ But I use git@github.com:username/new_repo rather than https://github.com/userna
 Next: [Contribute to someone’s repository](https://kbroman.org/github_tutorial/pages/fork.html)
 
 CC BY   [Karl Broman](https://kbroman.org/)
+
+
+# Generating an SSH Key
+
+<pre>
+Windows 10
+
+Open Git Bash. Run the following command to create the SSH key. 
+
+$ ssh-keygen -t ed25519 -C 'efkim7+github@gmail.com'
+Generating public/private ed25519 key pair.
+Enter file in which to save the key (/c/Users/efkim/.ssh/id_ed25519):
+Created directory '/c/Users/efkim/.ssh'.
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in /c/Users/efkim/.ssh/id_ed25519
+Your public key has been saved in /c/Users/efkim/.ssh/id_ed25519.pub
+The key fingerprint is:
+SHA256:t/nd1VtblahH5blahOVXblahLjblahddEfblahxRdEw efkim7+github@gmail.com
+The key's randomart image is:
++--[ED25519 256]--+
+|       oblah.+=*E|
+|        o.blah +*|
+|        . +blah =|
+|         + oblah+|
+|        Sblahoooo|
+|         . blah.o|
+|         blah  .=|
+|           blaho=|
+|          ..=blah|
++----[SHA256]-----+
+
+# Make sure the ssh-agent process is running
+
+$ eval `ssh-agent -s`
+Agent pid 1328
+
+# Add the ssh-key to the id file.  Make sure you're in the same directory as the .ssh directory.
+
+$ ssh-add .ssh/id_ed25519
+Identity added: .ssh/id_ed25519 (efkim7+github@gmail.com)
+</pre>
