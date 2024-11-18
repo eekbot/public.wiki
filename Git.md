@@ -88,4 +88,6 @@ Agent pid 1328
 
 $ ssh-add .ssh/id_ed25519
 Identity added: .ssh/id_ed25519 (efkim7+github@gmail.com)
+
+# Add the SSH key to your github profile setting under the SSH and GPG Key Section in your profile.
 </pre>
