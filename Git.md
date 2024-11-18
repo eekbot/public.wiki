@@ -110,3 +110,7 @@ $ git pull origin main
 From github.com:eekbot/documentation
  * branch            main       -> FETCH_HEAD
 </pre>
+
+# Git Workflow
+
+https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging
