@@ -98,11 +98,14 @@ Identity added: .ssh/id_ed25519 (efkim7+github@gmail.com)
 # First make sure you have your SSH key set up.  Change directory to the directory that you want to pull to.
 The next two steps are only performed the first time you perform the pull.
 
+# Initializes the directory
 $ git init
 Initialized empty Git repository in C:/Users/efkim/Documents/Documentation/.git/
 
+# Links the directory to my account
 $ git remote add origin git@github.com:eekbot/documentation
 
+# Pulls the main branch of the documentation repo to my local directory
 $ git pull origin main
 From github.com:eekbot/documentation
  * branch            main       -> FETCH_HEAD
