@@ -114,3 +114,32 @@ From github.com:eekbot/documentation
 # Git Workflow
 
 https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging
+
+<pre>
+To summarize:
+
+# Create and move into a new branch
+$ git checkout -b blahbranch
+Switched to a new branch "blahbranch"
+
+# The above can be broken into smaller pieces with
+$ git branch blahbranch
+$ git checkout blahbranch
+
+# Make your edits and then commit your changes
+$ vim index.html
+$ git commit -a -m 'Create new footer [issue 53]'
+
+# Switch back to the parent branch and merge the child branch into it
+$ git checkout master
+Switched to branch 'master'
+$ git merge blahbranch
+Updating f42c576..3a0874c
+Fast-forward
+ index.html | 2 ++
+ 1 file changed, 2 insertions(+)
+
+# Delete the child branch
+$ git branch -d hotfix
+Deleted branch hotfix (3a0874c).
+</pre>
