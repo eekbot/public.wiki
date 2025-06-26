@@ -134,3 +134,9 @@ Summary of steps in the link:
 opengear;script;ograncid
 opengear;login;oglogin 
 3) Add devices with the device type "opengear"
+
+## Looking at Diffs
+
+cvs log <device_entry>
+
+cvs dif -r 1.18 -r 1.19 <device_entry>
