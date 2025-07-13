@@ -6,17 +6,17 @@ To troubleshoot, first, we enabled a local user, which had the role of [TACACS+ 
 ``Configuration > Identity > Local Users > BlahUser > Enable User``
 
 Since we are dealing with Cisco Nexus Devices, we went to the Enforcement policy for Nexus switches and modified the rules to include a line for the local user to belong to the same enforcement profile as the requesting user.  This will allow us to mimic the user and test the access on our own. 
-``Configuration > Enforcement > Policies > Cisco Nexus Policy > Rules > Add/Modify a line for the local Blahuser to match the Actions column to the requesting user, for example Cisco Nexus RO``
+<pre>Configuration > Enforcement > Policies > Cisco Nexus Policy > Rules > Add/Modify a line for the local Blahuser to match the Actions column to the requesting user, for example Cisco Nexus RO</pre>
 
 Navigate to the Cisco Nexus RO profile, and edit their commands.
-``Configuration > Enforcement > Profiles > Cisco Nexus RO Profile > Commands > Insert commands here.``
+<pre>Configuration > Enforcement > Profiles > Cisco Nexus RO Profile > Commands > Insert commands here.</pre>
 
 The logic we ended up using was:
-``Command 1. show    Argument 1a. running-config interface.*    Permit    Deny Unmatched
+<pre>Command 1. show    Argument 1a. running-config interface.*    Permit    Deny Unmatched
                    Argument 1b. startup-config.*               Deny      Deny Unmatched
                    Argument 1c. running-config.*               Deny      Deny Unmatched
                    Argument 1d. .*                             Permit    Deny Unmatched
-Command 2. ping    Argument 1a. .*                             Permit    Deny Unmatched``
+Command 2. ping    Argument 1a. .*                             Permit    Deny Unmatched</pre>
 
 The logic for this should be:
 allow show run int
