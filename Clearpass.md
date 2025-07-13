@@ -1,3 +1,31 @@
+## Allowing Specific Commands
+
+I received a request to allow a service group to execute "show run interface" on Cisco Nexus devices.  However, they should not be allowed to execute any other variation of "show run" or "show start" or "config" or "debug".
+
+To troubleshoot, first, we enabled a local user, which had the role of [TACACS+ Network Admin].
+``Configuration > Identity > Local Users > BlahUser > Enable User``
+
+Since we are dealing with Cisco Nexus Devices, we went to the Enforcement policy for Nexus switches and modified the rules to include a line for the local user to belong to the same enforcement profile as the requesting user.  This will allow us to mimic the user and test the access on our own. 
+``Configuration > Enforcement > Policies > Cisco Nexus Policy > Rules > Add/Modify a line for the local Blahuser to match the Actions column to the requesting user, for example Cisco Nexus RO``
+
+Navigate to the Cisco Nexus RO profile, and edit their commands.
+``Configuration > Enforcement > Profiles > Cisco Nexus RO Profile > Commands > Insert commands here.``
+
+The logic we ended up using was:
+``Command 1. show    Argument 1a. running-config interface.*    Permit    Deny Unmatched
+                   Argument 1b. startup-config.*               Deny      Deny Unmatched
+                   Argument 1c. running-config.*               Deny      Deny Unmatched
+                   Argument 1d. .*                             Permit    Deny Unmatched
+Command 2. ping    Argument 1a. .*                             Permit    Deny Unmatched``
+
+The logic for this should be:
+allow show run int
+block show run start anything
+block show run anything else
+allow show anything else
+allow ping anything
+block everything else
+
 ## Changing IP Address
 
 Note: Updating the IP address will remove the static routes, so you need to re-add them.  Also, if you change the IP in the GUI, it will only accept one IP change at a time.  We did the MGMT IP update first.
