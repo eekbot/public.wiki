@@ -6,7 +6,8 @@ To troubleshoot, first, we enabled a local user, which had the role of [TACACS+ 
 ``Configuration > Identity > Local Users > BlahUser > Enable User``
 
 Since we are dealing with Cisco Nexus Devices, we went to the Enforcement policy for Nexus switches and modified the rules to include a line for the local user to belong to the same enforcement profile as the requesting user.  This will allow us to mimic the user and test the access on our own. 
-<pre>Configuration > Enforcement > Policies > Cisco Nexus Policy > Rules > Add/Modify a line for the local Blahuser to match the Actions column to the requesting user, for example Cisco Nexus RO</pre>
+<pre>Configuration > Enforcement > Policies > Cisco Nexus Policy > Rules > 
+Add a line for the local Blahuser to match the Actions column to the requesting user, for example Cisco Nexus RO</pre>
 
 Navigate to the Cisco Nexus RO profile, and edit their commands.
 <pre>Configuration > Enforcement > Profiles > Cisco Nexus RO Profile > Commands > Insert commands here.</pre>
@@ -20,17 +21,17 @@ Command 2. ping    Argument 2a. .*                             Permit    Deny Un
 
 The logic for this should be:
 
-allow show run int
+1. allow show run int
+2. block show run start anything
+3. block show run anything else
+4. allow show anything else
+5. allow ping anything
+6. block everything else
 
-block show run start anything
+Another piece of that puzzle is that the switch needed to have the authorization configured to point to clearpass.  Here's the command that worked for us, assuming that the clearpass aaa server was already configured.
+<pre>aaa authorization commands default group clearpass local</pre>
 
-block show run anything else
-
-allow show anything else
-
-allow ping anything
-
-block everything else
+Once you're satisfied with the results, it's probably ideal to disable that local user again.
 
 ## Changing IP Address
 
