@@ -19,11 +19,17 @@ The logic we ended up using was:
 Command 2. ping    Argument 2a. .*                             Permit    Deny Unmatched</pre>
 
 The logic for this should be:
+
 allow show run int
+
 block show run start anything
+
 block show run anything else
+
 allow show anything else
+
 allow ping anything
+
 block everything else
 
 ## Changing IP Address
